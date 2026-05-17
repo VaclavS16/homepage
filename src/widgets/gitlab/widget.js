@@ -1,3 +1,5 @@
+import gitlabProxyHandler from "./proxy";
+
 import credentialedProxyHandler from "utils/proxy/handlers/credentialed";
 
 const widget = {
@@ -6,6 +8,10 @@ const widget = {
   mappings: {
     counts: {
       endpoint: "users/{user_id}/associations_count",
+    },
+    merge_requests: {
+      endpoint: "merge_requests",
+      proxyHandler: gitlabProxyHandler,
     },
   },
 };

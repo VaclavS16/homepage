@@ -1089,7 +1089,27 @@
         "groups": "Groups",
         "issues": "Issues",
         "merges": "Merge Requests",
-        "projects": "Projects"
+        "projects": "Projects",
+        "mergeRequests": "Merge Requests",
+        "noMergeRequests": "No merge requests found",
+        "none": "None",
+        "columns": {
+            "id": "ID",
+            "iid": "IID",
+            "reference": "Reference",
+            "title": "Title",
+            "author": "Author",
+            "assignee": "Assignee",
+            "assignees": "Assignees",
+            "reviewers": "Reviewers",
+            "labels": "Labels",
+            "pipelineStatus": "Pipeline",
+            "targetBranch": "Target",
+            "sourceBranch": "Source",
+            "comments": "Comments",
+            "updatedAt": "Updated",
+            "createdAt": "Created"
+        }
     },
     "apcups": {
         "status": "Status",

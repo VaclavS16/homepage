@@ -436,6 +436,9 @@ export function cleanServiceGroups(groups) {
 
           // grafana
           alerts,
+
+          // gitlab
+          columns,
         } = widgetData;
 
         let fieldsList = fields;
@@ -567,6 +570,20 @@ export function cleanServiceGroups(groups) {
         }
         if (type === "gamedig") {
           if (gameToken) widget.gameToken = gameToken;
+        }
+        if (type === "gitlab") {
+          if (view !== undefined) widget.view = view;
+          if (columns !== undefined) {
+            let parsedColumns = columns;
+            if (typeof columns === "string") {
+              try {
+                parsedColumns = JSON.parse(columns);
+              } catch {
+                parsedColumns = columns.split(",").map((column) => column.trim());
+              }
+            }
+            if (Array.isArray(parsedColumns)) widget.columns = parsedColumns;
+          }
         }
         if (type === "kopia") {
           if (snapshotHost) widget.snapshotHost = snapshotHost;

@@ -292,6 +292,7 @@ describe("utils/config/service-helpers", () => {
               { type: "qnap", volume: "vol1" },
               { type: "dispatcharr", enableActiveStreams: "true" },
               { type: "gamedig", gameToken: "t" },
+              { type: "gitlab", view: "mergeRequests", columns: ["iid", "title"] },
               { type: "kopia", snapshotHost: "h", snapshotPath: "/p" },
               { type: "glances", version: "4", metric: "cpu", refreshInterval: 2000, pointsLimit: 5, diskUnits: "gb" },
               { type: "mjpeg", stream: "s", fit: "contain" },
@@ -356,6 +357,9 @@ describe("utils/config/service-helpers", () => {
     expect(widgets.find((w) => w.type === "qnap")).toEqual(expect.objectContaining({ volume: "vol1" }));
     expect(widgets.find((w) => w.type === "speedtest")).toEqual(
       expect.objectContaining({ bitratePrecision: 3, version: 1 }),
+    );
+    expect(widgets.find((w) => w.type === "gitlab")).toEqual(
+      expect.objectContaining({ view: "mergeRequests", columns: ["iid", "title"] }),
     );
     expect(widgets.find((w) => w.type === "tracearr")).toEqual(
       expect.objectContaining({
