@@ -99,7 +99,7 @@ describe("widgets/gitlab/component", () => {
   it("renders merge request table rows", () => {
     useWidgetAPI.mockReturnValue({
       data: {
-        columns: ["iid", "title", "assignees", "pipelineStatus", "comments"],
+        columns: ["iid", "title", "assignees", "pipelineStatus", "upvotes", "comments"],
         rows: [
           {
             id: 1,
@@ -109,6 +109,7 @@ describe("widgets/gitlab/component", () => {
             webUrl: "https://gitlab.example.com/group/project/-/merge_requests/45",
             assignees: "Jane Doe",
             pipelineStatus: "passed",
+            upvotes: 7,
             comments: "1 of 2 threads resolved",
           },
         ],
@@ -125,6 +126,7 @@ describe("widgets/gitlab/component", () => {
     expect(link).toHaveAttribute("href", "https://gitlab.example.com/group/project/-/merge_requests/45");
     expect(screen.getByText("Jane Doe")).toBeInTheDocument();
     expect(screen.getByText("passed")).toBeInTheDocument();
+    expect(screen.getByText("7")).toBeInTheDocument();
     expect(screen.getByText("1 of 2 threads resolved")).toBeInTheDocument();
   });
 });

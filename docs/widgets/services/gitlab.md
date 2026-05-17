@@ -33,7 +33,7 @@ widget:
   view: mergeRequests
   source: group
   group: my-group
-  columns: ["iid", "title", "assignees", "labels", "pipelineStatus", "targetBranch", "comments"]
+  columns: ["iid", "title", "assignees", "labels", "pipelineStatus", "targetBranch", "upvotes", "comments"]
   filters:
     state: opened
     reviewer_username: merge-request-pool
@@ -53,7 +53,7 @@ If `source` is omitted, Homepage uses `project` when `project` is set, `group` w
 
 ### Columns
 
-Default columns: `["iid", "title", "assignees", "labels", "pipelineStatus", "targetBranch", "comments"]`.
+Default columns: `["iid", "title", "assignees", "labels", "pipelineStatus", "targetBranch", "upvotes", "comments"]`.
 
 Supported columns:
 
@@ -69,6 +69,7 @@ Supported columns:
 - `pipelineStatus`: head pipeline status.
 - `targetBranch`: target branch.
 - `sourceBranch`: source branch.
+- `upvotes`: thumbs up count.
 - `comments`: resolvable discussion summary, for example `0 of 1 threads resolved`.
 - `updatedAt`: updated timestamp.
 - `createdAt`: created timestamp.

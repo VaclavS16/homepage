@@ -64,6 +64,7 @@ describe("widgets/gitlab/proxy", () => {
           assignees: [{ name: "Jane Doe" }],
           labels: ["Frontend"],
           target_branch: "main",
+          upvotes: 7,
         },
       ]),
     ]);
@@ -72,7 +73,7 @@ describe("widgets/gitlab/proxy", () => {
       ...baseWidget,
       source: "project",
       project: "my-group/my-project",
-      columns: ["iid", "title", "assignees", "labels", "targetBranch"],
+      columns: ["iid", "title", "assignees", "labels", "targetBranch", "upvotes"],
       filters: {
         state: "opened",
         reviewer_username: "merge-request-pool",
@@ -91,7 +92,7 @@ describe("widgets/gitlab/proxy", () => {
     expect(params.headers["PRIVATE-TOKEN"]).toBe("token");
     expect(res.statusCode).toBe(200);
     expect(res.body).toMatchObject({
-      columns: ["iid", "title", "assignees", "labels", "targetBranch"],
+      columns: ["iid", "title", "assignees", "labels", "targetBranch", "upvotes"],
       rows: [
         {
           id: 123,
@@ -101,6 +102,7 @@ describe("widgets/gitlab/proxy", () => {
           assignees: "Jane Doe",
           labels: "Frontend",
           targetBranch: "main",
+          upvotes: 7,
         },
       ],
     });

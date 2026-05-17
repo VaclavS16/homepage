@@ -4,7 +4,7 @@ import { useTranslation } from "next-i18next";
 
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
-const DEFAULT_COLUMNS = ["iid", "title", "assignees", "labels", "pipelineStatus", "targetBranch", "comments"];
+const DEFAULT_COLUMNS = ["iid", "title", "assignees", "labels", "pipelineStatus", "targetBranch", "upvotes", "comments"];
 const DATE_COLUMNS = new Set(["updatedAt", "createdAt"]);
 const COLUMN_WIDTHS = {
   id: "minmax(3rem, 0.35fr)",
@@ -19,6 +19,7 @@ const COLUMN_WIDTHS = {
   pipelineStatus: "minmax(4.25rem, 0.65fr)",
   targetBranch: "minmax(4.25rem, 0.65fr)",
   sourceBranch: "minmax(4.25rem, 0.65fr)",
+  upvotes: "minmax(3rem, 0.35fr)",
   comments: "minmax(4.75rem, 0.75fr)",
   updatedAt: "minmax(4.5rem, 0.7fr)",
   createdAt: "minmax(4.5rem, 0.7fr)",

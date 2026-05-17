@@ -9,7 +9,7 @@ const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 20;
 const ENRICHMENT_CONCURRENCY = 4;
 
-const DEFAULT_COLUMNS = ["iid", "title", "assignees", "labels", "pipelineStatus", "targetBranch", "comments"];
+const DEFAULT_COLUMNS = ["iid", "title", "assignees", "labels", "pipelineStatus", "targetBranch", "upvotes", "comments"];
 const ALLOWED_COLUMNS = new Set([
   "id",
   "iid",
@@ -23,6 +23,7 @@ const ALLOWED_COLUMNS = new Set([
   "pipelineStatus",
   "targetBranch",
   "sourceBranch",
+  "upvotes",
   "comments",
   "updatedAt",
   "createdAt",
@@ -191,6 +192,7 @@ function normalizeMergeRequest(mergeRequest) {
     pipelineStatus: formatPipelineStatus(mergeRequest.head_pipeline),
     targetBranch: mergeRequest.target_branch || "",
     sourceBranch: mergeRequest.source_branch || "",
+    upvotes: mergeRequest.upvotes ?? 0,
     comments: "",
     updatedAt: mergeRequest.updated_at || "",
     createdAt: mergeRequest.created_at || "",
