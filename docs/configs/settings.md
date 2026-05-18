@@ -192,6 +192,23 @@ As an example, this would produce the following layout:
 
 <img width="1260" alt="Screenshot 2022-09-15 at 8 03 57 PM" src="https://user-images.githubusercontent.com/82196/190466646-8ca94505-0fcf-4964-9687-3a6c7cd3144f.png">
 
+### Group Span
+
+Service groups can use `span` to control their responsive group width. Supported values are `1` through `8`, and groups remain full width on small screens.
+
+```yaml
+layout:
+  Personal:
+    span: 1
+
+  CodeReview:
+    span: 3
+    style: row
+    columns: 1
+```
+
+With the default service group layout, `span: 1` takes one group column and `span: 3` takes three group columns on extra-large screens. The `style: row` option still controls how services are arranged inside the group; `span` controls the width of the group itself.
+
 ### Icons-Only Layout
 
 You can also specify the an icon-only layout for bookmarks, either like so:

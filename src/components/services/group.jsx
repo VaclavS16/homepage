@@ -7,6 +7,23 @@ import { MdKeyboardArrowDown } from "react-icons/md";
 
 import { columnMap } from "../../utils/layout/columns";
 
+function parseSpan(span) {
+  const parsed = Number(span);
+  if (!Number.isInteger(parsed) || parsed < 1 || parsed > 8) return null;
+
+  return parsed;
+}
+
+function spanBasisStyle(span) {
+  if (!span) return undefined;
+
+  return {
+    "--homepage-service-group-basis-md": `${Math.min(span / 2, 1) * 100}%`,
+    "--homepage-service-group-basis-lg": `${Math.min(span / 3, 1) * 100}%`,
+    "--homepage-service-group-basis-xl": `${Math.min(span / 4, 1) * 100}%`,
+  };
+}
+
 export default function ServicesGroup({
   group,
   layout,
@@ -25,16 +42,24 @@ export default function ServicesGroup({
   let groupPadding = layout?.header === false ? "px-1" : "p-1 pb-0";
   if (isSubgroup) groupPadding = "";
 
+  const span = parseSpan(layout?.span);
+  const spanStyle = spanBasisStyle(span);
+
   return (
     <div
       key={group.name}
       className={classNames(
         "services-group flex-1",
-        layout?.style === "row" ? "basis-full" : "basis-full md:basis-1/2 lg:basis-1/3 xl:basis-1/4",
-        layout?.style !== "row" && maxGroupColumns ? `3xl:basis-1/${maxGroupColumns}` : "",
+        span
+          ? "basis-full md:basis-[var(--homepage-service-group-basis-md)] lg:basis-[var(--homepage-service-group-basis-lg)] xl:basis-[var(--homepage-service-group-basis-xl)]"
+          : layout?.style === "row"
+            ? "basis-full"
+            : "basis-full md:basis-1/2 lg:basis-1/3 xl:basis-1/4",
+        !span && layout?.style !== "row" && maxGroupColumns ? `3xl:basis-1/${maxGroupColumns}` : "",
         groupPadding,
         isSubgroup ? "subgroup" : "",
       )}
+      style={spanStyle}
     >
       <Disclosure defaultOpen={!(layout?.initiallyCollapsed ?? groupsInitiallyCollapsed)}>
         {({ open }) => (
