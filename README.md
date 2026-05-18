@@ -100,6 +100,26 @@ docker run --name homepage \
   ghcr.io/gethomepage/homepage:latest
 ```
 
+### Local Docker Compose Build
+
+This repository includes a `compose.yaml` for running a locally built Homepage image, which includes local source changes such as custom widgets. It mounts the local `config/` directory, loads Homepage secrets from `.env.local`, and exposes Homepage on `http://localhost:8080`.
+
+```bash
+docker compose up -d --build
+```
+
+If your Docker install only has the legacy Compose CLI, use `docker-compose up -d --build` instead.
+
+The local `.env.local` file is passed into the container so config placeholders such as `{{HOMEPAGE_VAR_*}}` work for private calendar URLs, API tokens, and other secrets. Keep this file out of git.
+
+After changing application source code, rebuild and restart the container:
+
+```bash
+docker compose up -d --build
+```
+
+If you change the host port in `compose.yaml`, update `HOMEPAGE_ALLOWED_HOSTS` to match the exact host and port you use.
+
 ## From Source
 
 First, clone the repository:

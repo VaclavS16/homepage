@@ -1,0 +1,18 @@
+services:
+  homepage:
+    build:
+      context: .
+    image: homepage-local
+    container_name: homepage
+    ports:
+      - "8080:3000"
+    volumes:
+      - ./config:/app/config
+      - /var/run/docker.sock:/var/run/docker.sock:ro # optional, for Docker integrations
+    env_file:
+      - .env.local
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: "localhost:8080,127.0.0.1:8080"
+      # PUID: 1000 # optional, your user id on Linux
+      # PGID: 1000 # optional, your group id on Linux
+    restart: unless-stopped
