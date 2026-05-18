@@ -91,6 +91,7 @@ import opendtu from "./opendtu/widget";
 import openmediavault from "./openmediavault/widget";
 import openwrt from "./openwrt/widget";
 import opnsense from "./opnsense/widget";
+import outlook from "./outlook/widget";
 import pangolin from "./pangolin/widget";
 import paperlessngx from "./paperlessngx/widget";
 import peanut from "./peanut/widget";
@@ -251,6 +252,7 @@ const widgets = {
   overseerr: seerr,
   openmediavault,
   openwrt,
+  outlook,
   paperlessngx,
   pangolin,
   peanut,

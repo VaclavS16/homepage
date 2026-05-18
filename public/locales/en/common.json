@@ -896,6 +896,12 @@
         "bytesTx": "Transmitted",
         "bytesRx": "Received"
     },
+    "outlook": {
+        "unread": "Unread email",
+        "noUnread": "No unread email",
+        "unknownSender": "Unknown sender",
+        "noSubject": "No subject"
+    },
     "uptimerobot": {
         "status": "Status",
         "uptime": "Uptime",

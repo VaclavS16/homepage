@@ -101,6 +101,7 @@ const components = {
   overseerr: dynamic(() => import("./seerr/component")),
   openmediavault: dynamic(() => import("./openmediavault/component")),
   openwrt: dynamic(() => import("./openwrt/component")),
+  outlook: dynamic(() => import("./outlook/component")),
   paperlessngx: dynamic(() => import("./paperlessngx/component")),
   pangolin: dynamic(() => import("./pangolin/component")),
   pfsense: dynamic(() => import("./pfsense/component")),
