@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
 
 import { act, fireEvent, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { renderWithProviders } from "test-utils/render-with-providers";
+
+const widgetMockState = vi.hoisted(() => ({ latestTodoControls: undefined }));
 
 vi.mock("components/resolvedicon", () => ({
   default: function ResolvedIconMock() {
@@ -55,7 +57,11 @@ vi.mock("./proxmox-status", () => ({
   },
 }));
 vi.mock("./widget", () => ({
-  default: function ServiceWidgetMock({ widget }) {
+  default: function ServiceWidgetMock({ widget, todoControls }) {
+    if (widget.type === "todo") {
+      widgetMockState.latestTodoControls = todoControls;
+    }
+
     return <div data-testid="service-widget">idx:{widget.index}</div>;
   },
 }));
@@ -63,6 +69,10 @@ vi.mock("./widget", () => ({
 import Item from "./item";
 
 describe("components/services/item", () => {
+  beforeEach(() => {
+    widgetMockState.latestTodoControls = undefined;
+  });
+
   it("renders the service title as a link when href is provided", () => {
     renderWithProviders(
       <Item
@@ -105,6 +115,33 @@ describe("components/services/item", () => {
     // The title area should not create a clickable href="#" link.
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
     expect(screen.getByTestId("resolved-icon")).toBeInTheDocument();
+  });
+
+  it("renders a todo add action in the title and passes add state to the widget", () => {
+    renderWithProviders(
+      <Item
+        groupName="G"
+        useEqualHeights={false}
+        service={{
+          id: "todo",
+          name: "Todo",
+          description: "",
+          widgets: [{ index: 1, type: "todo" }],
+        }}
+      />,
+      { settings: { target: "_self", showStats: false, statusStyle: "basic" } },
+    );
+
+    const addButton = screen.getByRole("button", { name: "todo.openAddFor" });
+
+    expect(addButton).toHaveTextContent("+");
+    expect(addButton).toHaveAttribute("aria-expanded", "false");
+    expect(widgetMockState.latestTodoControls?.isAdding).toBe(false);
+
+    fireEvent.click(addButton);
+
+    expect(screen.getByRole("button", { name: "todo.openAddFor" })).toHaveAttribute("aria-expanded", "true");
+    expect(widgetMockState.latestTodoControls?.isAdding).toBe(true);
   });
 
   it("toggles container stats on click when stats are hidden by default", () => {

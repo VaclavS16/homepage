@@ -982,6 +982,21 @@
         "recipes": "Recipes",
         "keywords": "Keywords"
     },
+    "todo": {
+        "openAdd": "Add todo item",
+        "openAddFor": "Add todo item for {{name}}",
+        "newItem": "New todo item",
+        "placeholder": "Add todo item...",
+        "add": "Add",
+        "empty": "No todo items yet",
+        "drag": "Drag to reorder",
+        "moveUp": "Move up",
+        "moveDown": "Move down",
+        "remove": "Remove",
+        "itemAdded": "Todo item added",
+        "itemRemoved": "Todo item removed",
+        "itemMoved": "Todo item moved"
+    },
     "homebox": {
         "items": "Items",
         "totalWithWarranty": "With Warranty",

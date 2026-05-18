@@ -3,7 +3,7 @@ import { useTranslation } from "next-i18next";
 
 import components from "widgets/components";
 
-export default function Widget({ widget, service }) {
+export default function Widget({ widget, service, todoControls }) {
   const { t } = useTranslation("common");
 
   const ServiceWidget = components[widget.type];
@@ -12,7 +12,7 @@ export default function Widget({ widget, service }) {
   if (ServiceWidget) {
     return (
       <ErrorBoundary>
-        <ServiceWidget service={fullService} />
+        <ServiceWidget service={fullService} todoControls={todoControls} />
       </ErrorBoundary>
     );
   }

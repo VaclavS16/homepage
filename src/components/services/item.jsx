@@ -1,5 +1,6 @@
 import classNames from "classnames";
 import ResolvedIcon from "components/resolvedicon";
+import { useTranslation } from "next-i18next";
 import { useContext, useState } from "react";
 import { SettingsContext } from "utils/contexts/settings";
 import Docker from "widgets/docker/component";
@@ -13,13 +14,34 @@ import SiteMonitor from "./site-monitor";
 import Status from "./status";
 import Widget from "./widget";
 
+const TODO_WIDGET_TYPE = "todo";
+
 export default function Item({ service, groupName, useEqualHeights }) {
   const hasLink = service.href && service.href !== "#";
+  const { t } = useTranslation("common");
   const { settings } = useContext(SettingsContext);
   const showStats = service.showStats === false ? false : settings.showStats;
   const statusStyle = service.statusStyle !== undefined ? service.statusStyle : settings.statusStyle;
   const [statsOpen, setStatsOpen] = useState(service.showStats);
   const [statsClosing, setStatsClosing] = useState(false);
+  const [todoAddOpen, setTodoAddOpen] = useState(false);
+  const hasTodoWidget = service.widgets.some((widget) => widget.type === TODO_WIDGET_TYPE);
+
+  const todoAddButton = hasTodoWidget ? (
+    <button
+      aria-expanded={todoAddOpen}
+      aria-label={t("todo.openAddFor", { name: service.name })}
+      className="ml-2 rounded-sm bg-theme-200/70 px-2 py-0.5 text-xs font-bold hover:bg-theme-300/70 dark:bg-theme-900/40 dark:hover:bg-theme-800/40"
+      onClick={(event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        setTodoAddOpen(true);
+      }}
+      type="button"
+    >
+      +
+    </button>
+  ) : null;
 
   // set stats to closed after 300ms
   const closeStats = () => {
@@ -60,23 +82,29 @@ export default function Item({ service, groupName, useEqualHeights }) {
             ))}
 
           {hasLink ? (
-            <a
-              href={service.href}
-              target={service.target ?? settings.target ?? "_blank"}
-              rel="noreferrer"
-              className="flex-1 flex items-center justify-between rounded-r-md service-title-text"
-            >
-              <div className="flex-1 px-2 py-2 text-sm text-left z-10 service-name">
-                {service.name}
-                <p className="text-theme-500 dark:text-theme-300 text-xs font-light service-description">
-                  {service.description}
-                </p>
-              </div>
-            </a>
+            <>
+              <a
+                href={service.href}
+                target={service.target ?? settings.target ?? "_blank"}
+                rel="noreferrer"
+                className="flex-1 flex items-center justify-between rounded-r-md service-title-text"
+              >
+                <div className="flex-1 px-2 py-2 text-sm text-left z-10 service-name">
+                  {service.name}
+                  <p className="text-theme-500 dark:text-theme-300 text-xs font-light service-description">
+                    {service.description}
+                  </p>
+                </div>
+              </a>
+              {todoAddButton}
+            </>
           ) : (
             <div className="flex-1 flex items-center justify-between rounded-r-md service-title-text">
               <div className="flex-1 px-2 py-2 text-sm text-left z-10 service-name">
-                {service.name}
+                <span className="inline-flex items-center">
+                  {service.name}
+                  {todoAddButton}
+                </span>
                 <p className="text-theme-500 dark:text-theme-300 text-xs font-light service-description">
                   {service.description}
                 </p>
@@ -186,7 +214,14 @@ export default function Item({ service, groupName, useEqualHeights }) {
         )}
 
         {service.widgets.map((widget) => (
-          <Widget widget={widget} service={service} key={widget.index} />
+          <Widget
+            widget={widget}
+            service={service}
+            key={widget.index}
+            todoControls={
+              widget.type === TODO_WIDGET_TYPE ? { isAdding: todoAddOpen, setIsAdding: setTodoAddOpen } : undefined
+            }
+          />
         ))}
       </div>
     </li>

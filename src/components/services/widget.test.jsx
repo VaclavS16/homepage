@@ -11,9 +11,9 @@ vi.mock("components/errorboundry", () => ({
 
 vi.mock("widgets/components", () => ({
   default: {
-    mock: function MockWidget({ service }) {
+    mock: function MockWidget({ service, todoControls }) {
       return (
-        <div data-testid="mock-service-widget">
+        <div data-is-adding={String(todoControls?.isAdding ?? "")} data-testid="mock-service-widget">
           {service.name}:{service.widget?.type}
         </div>
       );
@@ -28,6 +28,12 @@ describe("components/services/widget", () => {
     render(<Widget widget={{ type: "mock" }} service={{ name: "Svc" }} />);
 
     expect(screen.getByTestId("mock-service-widget")).toHaveTextContent("Svc:mock");
+  });
+
+  it("passes todo controls through to the mapped widget component", () => {
+    render(<Widget widget={{ type: "mock" }} service={{ name: "Svc" }} todoControls={{ isAdding: true }} />);
+
+    expect(screen.getByTestId("mock-service-widget")).toHaveAttribute("data-is-adding", "true");
   });
 
   it("renders a missing widget message when the type is unknown", () => {
