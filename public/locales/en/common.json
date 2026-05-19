@@ -1127,7 +1127,7 @@
             "pipelineStatus": "Pipeline",
             "targetBranch": "Target",
             "sourceBranch": "Source",
-            "upvotes": "Thumbs Up",
+            "upvotes": "👍/👎",
             "comments": "Comments",
             "updatedAt": "Updated",
             "createdAt": "Created"

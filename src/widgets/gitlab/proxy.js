@@ -145,6 +145,7 @@ function listParams(widget, limit) {
 
   if (!params.scope) params.scope = "all";
   params.per_page = limit;
+  params.with_labels_details = "true";
   return params;
 }
 
@@ -169,8 +170,57 @@ function formatUsers(users) {
   return users.map(formatUser).filter(Boolean).join(", ");
 }
 
+const PIPELINE_STATUS_MAP = {
+  success: "passed",
+  passed: "passed",
+  running: "running",
+  failed: "failed",
+  pending: "pending",
+  canceled: "canceled",
+  cancelled: "canceled",
+  skipped: "skipped",
+  manual: "skipped",
+  preparing: "skipped",
+  waiting_for_resource: "skipped",
+};
+
 function formatPipelineStatus(pipeline) {
-  return pipeline?.detailed_status?.label || pipeline?.detailed_status?.text || pipeline?.status || "";
+  const raw = pipeline?.detailed_status?.label || pipeline?.detailed_status?.text || pipeline?.status || "";
+  if (!raw) return "";
+  const mapped = PIPELINE_STATUS_MAP[raw.toLowerCase()];
+  if (mapped) return mapped;
+  logger.debug("Unknown GitLab pipeline status: %s", raw);
+  return "warning";
+}
+
+function formatLabelDetails(labels, labelDetails) {
+  if (!Array.isArray(labels) || labels.length === 0) return [];
+
+  // With with_labels_details=true GitLab returns label objects directly in labels[]
+  // Each object has { id, name, color, text_color, ... }
+  if (labels.length > 0 && typeof labels[0] === "object" && labels[0] !== null) {
+    return labels.map((label) => ({
+      name: label.name || "",
+      color: label.color || "#6b7280",
+      textColor: label.text_color || "#ffffff",
+    }));
+  }
+
+  // Fallback: labels is an array of strings, use label_details for colors
+  const detailsMap = {};
+  if (Array.isArray(labelDetails)) {
+    labelDetails.forEach((detail) => {
+      if (detail && detail.name) detailsMap[detail.name] = detail;
+    });
+  }
+  return labels.map((name) => {
+    const detail = detailsMap[name];
+    return {
+      name,
+      color: detail?.color || "#6b7280",
+      textColor: detail?.text_color || "#ffffff",
+    };
+  });
 }
 
 function normalizeMergeRequest(mergeRequest) {
@@ -183,17 +233,19 @@ function normalizeMergeRequest(mergeRequest) {
     projectId: mergeRequest.project_id,
     reference: mergeRequest.references?.short || mergeRequest.references?.full || mergeRequest.reference || "",
     title: mergeRequest.title || "",
+    draft: mergeRequest.draft ?? false,
     webUrl: mergeRequest.web_url || "",
     author: formatUser(mergeRequest.author),
     assignee: formatUser(assignee),
     assignees: formatUsers(assignees),
-    reviewers: formatUsers(mergeRequest.reviewers),
-    labels: Array.isArray(mergeRequest.labels) ? mergeRequest.labels.join(", ") : "",
+    reviewers: Array.isArray(mergeRequest.reviewers) ? mergeRequest.reviewers.map(formatUser).filter(Boolean) : [],
+    labels: formatLabelDetails(mergeRequest.labels, mergeRequest.label_details),
     pipelineStatus: formatPipelineStatus(mergeRequest.head_pipeline),
     targetBranch: mergeRequest.target_branch || "",
     sourceBranch: mergeRequest.source_branch || "",
     upvotes: mergeRequest.upvotes ?? 0,
-    comments: "",
+    downvotes: mergeRequest.downvotes ?? 0,
+    comments: { resolved: 0, total: 0 },
     updatedAt: mergeRequest.updated_at || "",
     createdAt: mergeRequest.created_at || "",
   };
@@ -229,7 +281,7 @@ async function enrichPipelineStatus(widget, source, mergeRequest, row) {
 }
 
 function summarizeDiscussions(discussions) {
-  if (!Array.isArray(discussions)) return "";
+  if (!Array.isArray(discussions)) return { resolved: 0, total: 0 };
 
   let threadCount = 0;
   let resolvedCount = 0;
@@ -245,7 +297,7 @@ function summarizeDiscussions(discussions) {
     if (resolvableNotes.every((note) => note.resolved === true)) resolvedCount += 1;
   });
 
-  return `${resolvedCount} of ${threadCount} threads resolved`;
+  return { resolved: resolvedCount, total: threadCount };
 }
 
 async function enrichComments(widget, source, mergeRequest, row) {
@@ -256,7 +308,7 @@ async function enrichComments(widget, source, mergeRequest, row) {
     widget,
     `projects/${projectPath}/merge_requests/${encodeURIComponent(mergeRequest.iid)}/discussions`,
   );
-  row.comments = summarizeDiscussions(discussions);
+  row.comments = summarizeDiscussions(discussions) ?? { resolved: 0, total: 0 };
 }
 
 async function mapWithConcurrency(items, concurrency, callback) {
@@ -292,7 +344,7 @@ async function enrichRow(widget, source, columns, item) {
       await enrichComments(widget, source, item, row);
     } catch (e) {
       logger.debug("Error enriching GitLab discussion status: %s", e);
-      row.comments = "";
+      row.comments = { resolved: 0, total: 0 };
     }
   }
 
