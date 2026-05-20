@@ -206,7 +206,7 @@ export default function Component({ service, todoControls }) {
           <div className="max-h-36 overflow-y-auto pr-1" role="list">
             {items.map((item, index) => {
               const itemClassName = [
-                "mb-1 flex items-center gap-1 rounded-sm bg-theme-200/50 p-1 text-xs dark:bg-theme-900/20",
+                "mb-1 flex items-start gap-1 rounded-sm bg-theme-200/50 p-1 text-xs dark:bg-theme-900/20",
                 draggedId === item.id ? "opacity-50" : "",
                 dragOverId === item.id ? "ring-1 ring-theme-500" : "",
               ]
@@ -247,7 +247,7 @@ export default function Component({ service, todoControls }) {
                   >
                     ::
                   </span>
-                  <span className="min-w-0 flex-1 truncate">{item.description}</span>
+                  <span className="min-w-0 flex-1 break-words">{item.description}</span>
                   <button
                     aria-label={t("todo.moveUp")}
                     className="rounded-sm px-1 font-bold hover:bg-theme-300/50 disabled:opacity-30 dark:hover:bg-theme-800/50"
