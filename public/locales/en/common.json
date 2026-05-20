@@ -1247,6 +1247,15 @@
         "total": "Total",
         "environment_not_found": "Environment Not Found"
     },
+    "dockermanager": {
+        "start": "Start",
+        "stop": "Stop",
+        "restart": "Restart",
+        "remove": "Remove",
+        "confirmRemove": "Remove?",
+        "ports": "Ports",
+        "noContainers": "No containers"
+    },
     "sparkyfitness": {
         "eaten": "Eaten",
         "burned": "Burned",
