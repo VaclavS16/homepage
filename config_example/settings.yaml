@@ -1,0 +1,18 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/settings/
+
+providers:
+  openweathermap: openweathermapapikey
+  weatherapi: weatherapiapikey
+
+layout:
+  Personal:
+    span: 1
+    header: false
+
+  CodeReview:
+    span: 3
+    style: row
+    columns: 1
+    header: false

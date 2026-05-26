@@ -1,0 +1,36 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/bookmarks
+
+- Dev:
+    - Otel:
+        - abbr: OT
+          href: https://otel.services.easy8.com/
+    - UTM:
+        - abbr: UTM
+          href: https://logs.easysoftware.com/
+    - EasyDocs:
+        - abbr: ED
+          href: https://docs.easy8.com/
+
+- Easy:
+    - Esko:
+        - abbr: ES
+          href: https://es.easy8.com/
+    - Backlog board:
+        - abbr: BB
+          href: https://es.easy8.com/easy_product_backlog_boards/23
+    - Overview borad:
+        - abbr: SB
+          href: https://es.easy8.com/easy_sprint_overview_boards/15
+    - Sprint board:
+        - abbr: SB
+          href: https://es.easy8.com/easy_team_sprint_boards/16
+    - Backlog refinement - Task:
+        - abbr: BRT
+          href: https://es.easy8.com/issues/682814
+    - Team events  - Task:
+        - abbr: TET
+          href: https://es.easy8.com/issues/682813
+
+          

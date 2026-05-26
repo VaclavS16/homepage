@@ -1,0 +1,66 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/services/
+
+- Personal:
+    - Calendar:
+        widget:
+          type: calendar
+          view: monthly
+          maxEvents: 10
+          showTime: true
+          timezone: Europe/Prague
+          integrations:
+            - type: ical
+              name: Google
+              url: "{{HOMEPAGE_VAR_GOOGLE_CALENDAR_FIRST_ICS}}"
+              color: blue
+              params:
+                showName: true
+            - type: ical
+              name: Google
+              url: "{{HOMEPAGE_VAR_GOOGLE_CALENDAR_SECOND_ICS}}"
+              color: blue
+              params:
+                showName: true
+            - type: ical
+              name: Outlook
+              url: "{{HOMEPAGE_VAR_OUTLOOK_CALENDAR_ICS}}"
+              color: indigo
+              params:
+                showName: true
+    - Todo:
+        widget:
+          type: todo
+          storageKey: personal
+
+- CodeReview:
+    - Frontend:
+        widget:
+          type: gitlab
+          url: "{{HOMEPAGE_VAR_GITLAB_BASE_URL}}"
+          key: "{{HOMEPAGE_VAR_GITLAB_TOKEN}}"
+          view: mergeRequests
+          source: all
+          columns: ["title", "assignees", "labels", "pipelineStatus", "targetBranch", "upvotes", "comments", "updatedAt", "createdAt" ]
+          filters:
+            state: opened
+            labels: Frontend
+            reviewer_username: "merge_request_pool"
+          limit: 10
+    - My merge requests:
+        widget:
+          type: gitlab
+          url: {{HOMEPAGE_VAR_GITLAB_BASE_URL}}
+          key: {{HOMEPAGE_VAR_GITLAB_TOKEN}}
+          view: mergeRequests
+          source: all
+          columns: ["title", "reviewers", "labels", "pipelineStatus", "targetBranch", "upvotes", "comments", "updatedAt", "createdAt" ]
+          filters:
+            state: opened
+            assignee_username: "vaclav.stencl"
+          limit: 10
+    - Docker:
+        widget:
+          type: dockermanager
+          showAll: false

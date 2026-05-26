@@ -61,6 +61,45 @@ Homepage is highly customizable, with support for custom themes, custom CSS & JS
 
 For configuration options, examples and more, [please check out the homepage documentation](http://gethomepage.dev).
 
+## Quick Start
+
+**1. Copy the example config**
+
+```bash
+cp -r config_example config
+```
+
+This populates the `config/` directory with ready-to-edit YAML files (`services.yaml`, `widgets.yaml`, `settings.yaml`, etc.).
+
+**2. Create `.env.local` with your secrets**
+
+```bash
+cp .env.local.example .env.local
+```
+
+Edit `.env.local` and fill in any secrets you want to reference in your config files via `{{HOMEPAGE_VAR_*}}` placeholders:
+
+```ini
+HOMEPAGE_VAR_MY_API_KEY=your_api_key_here
+HOMEPAGE_VAR_CALENDAR_URL=https://example.com/calendar.ics
+```
+
+> Keep `.env.local` out of version control — it is already listed in `.gitignore`.
+
+**3. Start with Docker Compose**
+
+```bash
+docker compose up -d --build
+```
+
+Homepage will be available at [http://localhost:8080](http://localhost:8080).
+
+To rebuild after source changes:
+
+```bash
+docker compose up -d --build
+```
+
 ## Security Notice 🔒
 
 Please note that when using features such as widgets, Homepage can access personal information (for example from your home automation system) and Homepage currently does not (and is not planned to) include any authentication layer itself. If Homepage is reachable from any untrusted network, it **must** sit behind a reverse proxy (and/or VPN) that enforces authentication, TLS, and strictly validates Host headers. The built-in host check in Homepage is a best-effort guard and should not be treated as security when exposed publicly.
