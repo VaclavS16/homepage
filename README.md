@@ -79,10 +79,6 @@ cp .env.local.example .env.local
 
 Edit `.env.local` and fill in any secrets you want to reference in your config files via `{{HOMEPAGE_VAR_*}}` placeholders:
 
-```ini
-HOMEPAGE_VAR_MY_API_KEY=your_api_key_here
-HOMEPAGE_VAR_CALENDAR_URL=https://example.com/calendar.ics
-```
 
 > Keep `.env.local` out of version control — it is already listed in `.gitignore`.
 
